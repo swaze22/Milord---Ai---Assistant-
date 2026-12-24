@@ -3,204 +3,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Milord AI - Your Intelligent Assistant</title>
+<title>LOVE M. JONES AI</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+  --blue:#071b40;
+  --blue2:#102c5c;
+  --red:#d62828;
+  --white:#ffffff;
+  --light:#eaf0fa;
 }
 
+* { box-sizing:border-box; }
+
 body {
-    font-family: Arial, sans-serif;
-    background: #0b1020;
-    color: white;
-    min-height: 100vh;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--blue);
+  color:white;
 }
 
 header {
-    height: 65px;
-    background: #111a32;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    border-bottom: 1px solid #293650;
+  padding:17px;
+  background:var(--blue2);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid var(--red);
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
-    color: #f5b942;
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
-.logo span {
-    color: white;
-}
+.logo span { color:#ff5555; }
 
-.menu {
-    background: #202d49;
-    color: white;
-    border: 0;
-    padding: 10px 15px;
-    border-radius: 9px;
-    font-size: 17px;
+.header-buttons button {
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:9px 12px;
+  border-radius:7px;
+  cursor:pointer;
 }
 
 .container {
-    max-width: 850px;
-    margin: auto;
-    padding: 20px 15px 130px;
+  max-width:950px;
+  margin:auto;
+  padding:15px;
 }
 
 .welcome {
-    text-align: center;
-    margin: 35px 0;
-}
-
-.avatar {
-    width: 65px;
-    height: 65px;
-    background: linear-gradient(135deg,#f5b942,#e28a24);
-    color: #10182d;
-    display: grid;
-    place-items: center;
-    border-radius: 20px;
-    font-size: 30px;
-    font-weight: bold;
-    margin: auto auto 15px;
+  text-align:center;
+  padding:20px 5px;
 }
 
 .welcome h1 {
-    font-size: 26px;
-    margin-bottom: 10px;
+  font-size:27px;
+  margin-bottom:8px;
 }
 
 .welcome p {
-    color: #aab6ca;
-    line-height: 1.6;
+  color:#c7d5ed;
+  font-size:14px;
 }
 
 .modes {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    margin-bottom: 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin:20px 0;
 }
 
 .modes button {
-    background: #192541;
-    color: white;
-    border: 1px solid #344462;
-    padding: 11px 16px;
-    border-radius: 20px;
-    white-space: nowrap;
+  padding:10px 15px;
+  background:#173968;
+  color:white;
+  border:1px solid #5474a5;
+  border-radius:20px;
+  cursor:pointer;
 }
 
 .modes button.active {
-    background: #e9a936;
-    color: #10182d;
+  background:var(--red);
+  border-color:var(--red);
 }
 
-.chat {
-    min-height: 250px;
-    padding-bottom: 20px;
+.chat-box {
+  background:#0d2853;
+  border:1px solid #294b7e;
+  border-radius:12px;
+  height:53vh;
+  min-height:350px;
+  overflow-y:auto;
+  padding:15px;
 }
 
 .message {
-    padding: 14px 16px;
-    margin: 12px 0;
-    border-radius: 15px;
-    max-width: 90%;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.bot {
-    background: #192844;
-    border-left: 4px solid #f5b942;
+  padding:12px 14px;
+  border-radius:12px;
+  margin:12px 0;
+  max-width:90%;
+  line-height:1.5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
 .user {
-    background: #e9aa39;
-    color: #172039;
-    margin-left: auto;
+  background:#244c83;
+  margin-left:auto;
 }
 
-.sender {
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 6px;
-    opacity: .8;
+.ai {
+  background:#17345f;
+  border-left:3px solid var(--red);
+  margin-right:auto;
+}
+
+.message img {
+  max-width:100%;
+  border-radius:8px;
+  margin-top:8px;
 }
 
 .input-area {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #111a32;
-    border-top: 1px solid #344462;
-    padding: 12px;
+  margin-top:13px;
+  background:white;
+  border-radius:12px;
+  padding:10px;
+  display:flex;
+  gap:8px;
+  align-items:center;
 }
 
-.input-box {
-    max-width: 850px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #202d49;
-    padding: 9px;
-    border-radius: 15px;
+textarea {
+  flex:1;
+  border:0;
+  outline:0;
+  resize:none;
+  min-height:45px;
+  max-height:120px;
+  font-size:15px;
+  font-family:Arial;
 }
 
-.input-box textarea {
-    flex: 1;
-    background: transparent;
-    border: 0;
-    outline: none;
-    color: white;
-    resize: none;
-    font-size: 16px;
-    padding: 10px 5px;
-    min-width: 0;
+.icon-button {
+  background:#e7edf8;
+  color:#102c5c;
+  border:0;
+  border-radius:8px;
+  padding:12px;
+  cursor:pointer;
+  font-size:17px;
 }
 
-.input-box button {
-    border: 0;
-    border-radius: 10px;
-    padding: 12px;
-    background: #f5b942;
-    color: #10182d;
-    font-size: 18px;
-    font-weight: bold;
+.send {
+  background:var(--red);
+  color:white;
 }
 
-.upload {
-    display: none;
+.tools {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  justify-content:center;
+}
+
+.tools button {
+  padding:10px 13px;
+  border:1px solid #5876a3;
+  border-radius:8px;
+  background:#173968;
+  color:white;
+  cursor:pointer;
+}
+
+#fileName {
+  text-align:center;
+  color:#c7d5ed;
+  font-size:12px;
+  margin-top:8px;
 }
 
 .status {
-    text-align: center;
-    color: #9baac4;
-    font-size: 12px;
-    margin-top: 9px;
+  text-align:center;
+  color:#c7d5ed;
+  font-size:12px;
+  margin:10px;
 }
 
-#preview {
-    max-width: 100px;
-    max-height: 100px;
-    display: none;
-    margin: 8px auto;
-    border-radius: 8px;
+footer {
+  text-align:center;
+  padding:20px;
+  color:#aebfdb;
+  font-size:12px;
 }
 
-@media(min-width:600px) {
-    .welcome h1 {
-        font-size: 34px;
-    }
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
 }
 </style>
 </head>
@@ -208,177 +213,454 @@ header {
 <body>
 
 <header>
-    <div class="logo">MILORD <span>AI</span></div>
-    <button class="menu" onclick="newChat()">＋ New Chat</button>
+  <div class="logo">LOVE <span>M. JONES</span> AI</div>
+  <div class="header-buttons">
+    <button onclick="newChat()">New Chat</button>
+  </div>
 </header>
 
-<main class="container">
+<div class="container">
 
-    <section class="welcome">
-        <div class="avatar">M</div>
-        <h1>Your Intelligent Assistant</h1>
-        <p>Hello! I'm Milord AI.<br>
-        Ask me anything. I'm here to help you learn, think and grow.</p>
-    </section>
+  <section class="welcome">
+    <h1>Welcome to LOVE M. JONES AI</h1>
+    <p>Your intelligent assistant. Your ideas, your learning, your possibilities.</p>
+  </section>
 
-    <div class="modes">
-        <button class="active" onclick="setMode(this,'General')">General</button>
-        <button onclick="setMode(this,'Student')">Student</button>
-        <button onclick="setMode(this,'Teacher')">Teacher</button>
-        <button onclick="setMode(this,'Professional')">Professional</button>
+  <div class="modes">
+    <button class="active" onclick="setMode('General',this)">General</button>
+    <button onclick="setMode('Student',this)">Student</button>
+    <button onclick="setMode('Teacher',this)">Teacher</button>
+    <button onclick="setMode('Professional',this)">Professional</button>
+  </div>
+
+  <div id="chatBox" class="chat-box">
+    <div class="message ai">
+      Hello! Welcome to LOVE M. JONES AI.
+
+      I am ready to assist you. Ask me a question, upload a document, discuss an idea, or request an image.
     </div>
+  </div>
 
-    <section class="chat" id="chat">
-        <div class="message bot">
-            <div class="sender">MILORD AI</div>
-            Welcome! I'm ready to assist you. What would you like to explore today?
-        </div>
-    </section>
+  <div class="status" id="status">Ready to assist you.</div>
 
-</main>
+  <div class="input-area">
+    <button class="icon-button" onclick="document.getElementById('fileInput').click()" title="Upload file">📎</button>
 
-<div class="input-area">
+    <textarea id="question" placeholder="Message LOVE M. JONES AI..." onkeydown="handleEnter(event)"></textarea>
 
-    <div class="input-box">
+    <button class="icon-button" onclick="startVoice()" title="Speak">🎤</button>
 
-        <label for="imageInput" style="font-size:22px;cursor:pointer;">＋</label>
-        <input class="upload" type="file" id="imageInput" accept="image/*">
+    <button class="icon-button send" id="sendButton" onclick="sendMessage()">➤</button>
+  </div>
 
-        <textarea id="question" rows="1"
-        placeholder="Ask Milord anything..."
-        onkeydown="handleKey(event)"></textarea>
+  <input type="file" id="fileInput" hidden
+    accept="image/*,.pdf,.txt,.csv"
+    onchange="handleFile(this)">
 
-        <button onclick="startVoice()" title="Voice">🎙</button>
+  <div id="fileName"></div>
 
-        <button onclick="sendMessage()">➤</button>
-
-    </div>
-
-    <img id="preview" alt="Selected image">
-
-    <div class="status" id="status">
-        Milord AI • Your intelligent companion
-    </div>
+  <div class="tools">
+    <button onclick="generateImage()">🎨 Generate Image</button>
+    <button onclick="toggleSpeech()" id="speechButton">🔊 Voice: ON</button>
+    <button onclick="stopSpeech()">⏹ Stop Voice</button>
+    <button onclick="clearHistory()">🗑 Clear History</button>
+  </div>
 
 </div>
 
+<footer>
+  LOVE M. JONES AI · Intelligent Assistance
+</footer>
+
 <script>
 
-const API_URL = "https://script.google.com/macros/s/AKfycbwoCCeMxsn9z19F9_7OhE_ua7ydMRfuhLsNreQy1BQ-1noVjD8eMWuRjOAt7JXoCvQ/exec";
+// YOUR GOOGLE APPS SCRIPT BACKEND
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwoCCeMxsn9z19F9_7OhE_ua7ydMRfuhLsNreQy1BQ-1noVjD8eMWuRjOAt7JXoCvQ/exec";
 
 let currentMode = "General";
+let selectedFile = null;
+let speechEnabled = true;
+let recognition = null;
 
+const chatBox = document.getElementById("chatBox");
+const question = document.getElementById("question");
+const statusText = document.getElementById("status");
+const sendButton = document.getElementById("sendButton");
+
+
+// LOAD SAVED CHAT DISPLAY
+function loadHistory() {
+  const saved = localStorage.getItem("loveJonesHistory");
+
+  if (saved) {
+    chatBox.innerHTML = saved;
+  }
+}
+
+loadHistory();
+
+
+// SAVE CHAT DISPLAY
+function saveHistory() {
+  localStorage.setItem("loveJonesHistory", chatBox.innerHTML);
+}
+
+
+// CHANGE MODE
+function setMode(mode,button) {
+  currentMode = mode;
+
+  document.querySelectorAll(".modes button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  statusText.textContent = mode + " mode selected.";
+}
+
+
+// ADD MESSAGE
+function addMessage(text,type,imageData=null) {
+
+  const div = document.createElement("div");
+  div.className = "message " + type;
+
+  const content = document.createElement("div");
+  content.textContent = text;
+  div.appendChild(content);
+
+  if (imageData) {
+    const img = document.createElement("img");
+    img.src = imageData;
+    div.appendChild(img);
+  }
+
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  saveHistory();
+
+  return div;
+}
+
+
+// UPLOAD FILE
+function handleFile(input) {
+
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (file.size > 7 * 1024 * 1024) {
+    alert("Please upload a file smaller than 7MB.");
+    input.value = "";
+    return;
+  }
+
+  const allowed = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "application/pdf",
+    "text/plain",
+    "text/csv"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    alert("This file type is not supported.");
+    input.value = "";
+    return;
+  }
+
+  selectedFile = file;
+  document.getElementById("fileName").textContent =
+    "Attached: " + file.name;
+}
+
+
+// CONVERT FILE TO BASE64
+function fileToBase64(file) {
+
+  return new Promise((resolve,reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const result = reader.result;
+      resolve(result.split(",")[1]);
+    };
+
+    reader.onerror = reject;
+
+    reader.readAsDataURL(file);
+  });
+}
+
+
+// SEND CHAT MESSAGE
 async function sendMessage() {
 
-    const input = document.getElementById("question");
-    const chat = document.getElementById("chat");
-    const text = input.value.trim();
+  const message = question.value.trim();
 
-    if (!text) return;
+  if (!message && !selectedFile) {
+    alert("Please enter a message or upload a file.");
+    return;
+  }
 
-    const userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = text;
-    chat.appendChild(userMessage);
+  await communicate("chat",message);
+}
 
-    input.value = "";
 
-    const loading = document.createElement("div");
-    loading.className = "message bot";
-    loading.textContent = "Milord AI is thinking...";
-    chat.appendChild(loading);
+// GENERATE IMAGE
+async function generateImage() {
 
-    try {
+  const message = question.value.trim();
 
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify({
-                message: text,
-                mode: currentMode
-            })
-        });
+  if (!message) {
+    alert("Describe the image you want to create.");
+    question.focus();
+    return;
+  }
 
-        const result = await response.json();
+  await communicate("generate_image",message);
+}
 
-        loading.textContent = result.reply || result.error || "No response received.";
 
-    } catch (error) {
+// COMMUNICATE WITH AI
+async function communicate(action,message) {
 
-        loading.textContent =
-        "Connection error. Please check your internet connection and backend deployment.";
+  sendButton.disabled = true;
+  statusText.textContent = "LOVE M. JONES AI is thinking...";
+
+  addMessage(message || "Please analyze my uploaded file.", "user");
+
+  question.value = "";
+
+  let fileData = null;
+
+  try {
+
+    if (selectedFile) {
+
+      const base64 = await fileToBase64(selectedFile);
+
+      fileData = {
+        mimeType:selectedFile.type,
+        data:base64
+      };
 
     }
 
-    window.scrollTo(0, document.body.scrollHeight);
-}
+    const payload = {
+      action:action,
+      message:message,
+      mode:currentMode,
+      file:fileData
+    };
 
-function setMode(button, mode) {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(payload)
+    });
 
-    currentMode = mode;
+    const result = await response.json();
 
-    document.querySelectorAll(".modes button")
-    .forEach(b => b.classList.remove("active"));
-
-    button.classList.add("active");
-
-    document.getElementById("status").textContent =
-    "Milord AI • " + mode + " Mode";
-}
-
-function handleKey(event) {
-
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendMessage();
+    if (result.error) {
+      throw new Error(result.error);
     }
+
+    if (action === "generate_image") {
+
+      if (!result.image) {
+        throw new Error("The AI did not return an image.");
+      }
+
+      const imageUrl =
+        "data:" + result.mimeType + ";base64," + result.image;
+
+      addMessage(
+        result.reply || "Your image is ready!",
+        "ai",
+        imageUrl
+      );
+
+    } else {
+
+      if (!result.reply) {
+        throw new Error("The AI returned an empty response.");
+      }
+
+      addMessage(result.reply,"ai");
+
+      speak(result.reply);
+    }
+
+    statusText.textContent = "Ready to assist you.";
+
+  } catch(error) {
+
+    addMessage(
+      "Sorry, something went wrong: " + error.message,
+      "ai"
+    );
+
+    statusText.textContent = "Connection or service error.";
+
+  } finally {
+
+    selectedFile = null;
+
+    document.getElementById("fileInput").value = "";
+    document.getElementById("fileName").textContent = "";
+
+    sendButton.disabled = false;
+  }
 }
 
-function newChat() {
 
-    document.getElementById("chat").innerHTML =
-    '<div class="message bot">' +
-    '<div class="sender">MILORD AI</div>' +
-    'Hello again! What would you like to discuss?' +
-    '</div>';
+// ENTER TO SEND
+function handleEnter(event) {
+
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
 }
 
+
+// VOICE INPUT
 function startVoice() {
 
-    const SpeechRecognition =
+  const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-        alert("Voice recognition is not supported in this browser.");
-        return;
+  if (!SpeechRecognition) {
+    alert("Voice recognition is not supported by this browser. Try Chrome.");
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  statusText.textContent = "Listening...";
+
+  recognition.onresult = function(event) {
+    question.value =
+      event.results[0][0].transcript;
+
+    statusText.textContent = "Voice captured. Press send.";
+  };
+
+  recognition.onerror = function() {
+    statusText.textContent = "Voice recognition error.";
+  };
+
+  recognition.onend = function() {
+    if (statusText.textContent === "Listening...") {
+      statusText.textContent = "Ready.";
     }
+  };
 
-    const recognition = new SpeechRecognition();
-
-    recognition.lang = "en-US";
-    recognition.start();
-
-    recognition.onresult = function(event) {
-        document.getElementById("question").value =
-        event.results[0][0].transcript;
-    };
+  recognition.start();
 }
 
-document.getElementById("imageInput").onchange = function(event) {
 
-    const file = event.target.files[0];
+// SPOKEN AI RESPONSES
+function speak(text) {
 
-    if (!file) return;
+  if (!speechEnabled || !("speechSynthesis" in window)) {
+    return;
+  }
 
-    const preview = document.getElementById("preview");
+  speechSynthesis.cancel();
 
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-};
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "en-US";
+  utterance.rate = 0.95;
+  utterance.pitch = 1;
+
+  const voices = speechSynthesis.getVoices();
+
+  const preferred = voices.find(v =>
+    v.lang === "en-US" &&
+    /natural|google|english/i.test(v.name)
+  );
+
+  if (preferred) {
+    utterance.voice = preferred;
+  }
+
+  speechSynthesis.speak(utterance);
+}
+
+
+function toggleSpeech() {
+
+  speechEnabled = !speechEnabled;
+
+  document.getElementById("speechButton").textContent =
+    speechEnabled ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+
+  if (!speechEnabled) {
+    speechSynthesis.cancel();
+  }
+}
+
+
+function stopSpeech() {
+  speechSynthesis.cancel();
+}
+
+
+// NEW CHAT
+function newChat() {
+
+  if (!confirm("Start a new conversation?")) return;
+
+  chatBox.innerHTML = `
+    <div class="message ai">
+      Hello again! How can LOVE M. JONES AI assist you?
+    </div>
+  `;
+
+  saveHistory();
+
+  question.value = "";
+  selectedFile = null;
+
+  document.getElementById("fileName").textContent = "";
+  document.getElementById("fileInput").value = "";
+
+}
+
+
+// CLEAR SAVED CHAT
+function clearHistory() {
+
+  if (!confirm("Delete your saved chat history?")) return;
+
+  localStorage.removeItem("loveJonesHistory");
+
+  chatBox.innerHTML = `
+    <div class="message ai">
+      Your conversation history has been cleared.
+    </div>
+  `;
+
+}
 
 </script>
+
 </body>
 </html>
