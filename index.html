@@ -594,7 +594,7 @@ function speak(text) {
 
   const preferred = voices.find(v =>
     v.lang === "en-US" &&
-    /natural|google|english/i.test(v.name)
+    /Female|google|english/i.test(v.name)
   );
 
   if (preferred) {
