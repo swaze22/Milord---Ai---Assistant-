@@ -588,17 +588,24 @@ function speak(text) {
 
   utterance.lang = "en-US";
   utterance.rate = 0.95;
-  utterance.pitch = 1;
+  utterance.pitch = 1.08;
 
   const voices = speechSynthesis.getVoices();
 
-  const preferred = voices.find(v =>
-    v.lang === "en-US" &&
-    /Female|google|english/i.test(v.name)
+  // Prefer available female-sounding American English voices.
+  const femaleAmericanVoice = voices.find(voice =>
+    voice.lang.toLowerCase() === "en-us" &&
+    /samantha|ava|jenny|aria|zira|female/i.test(voice.name)
   );
 
-  if (preferred) {
-    utterance.voice = preferred;
+  const anyAmericanVoice = voices.find(voice =>
+    voice.lang.toLowerCase() === "en-us"
+  );
+
+  if (femaleAmericanVoice) {
+    utterance.voice = femaleAmericanVoice;
+  } else if (anyAmericanVoice) {
+    utterance.voice = anyAmericanVoice;
   }
 
   speechSynthesis.speak(utterance);
