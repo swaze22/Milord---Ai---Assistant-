@@ -7,221 +7,287 @@
 
 <style>
 :root {
-  --blue:#071b40;
-  --blue2:#102c5c;
-  --red:#d62828;
-  --white:#ffffff;
+  --blue: #071b40;
+  --blue2: #102c5c;
+  --red: #d62828;
+  --white: #ffffff;
+  --light: #c7d5ed;
 }
 
 * {
-  box-sizing:border-box;
+  box-sizing: border-box;
 }
 
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--blue);
-  color:white;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--blue);
+  color: var(--white);
 }
 
 header {
-  padding:17px;
-  background:var(--blue2);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:3px solid var(--red);
+  padding: 17px;
+  background: var(--blue2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--red);
 }
 
 .logo {
-  font-size:19px;
-  font-weight:bold;
-  letter-spacing:1px;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .logo span {
-  color:#ff5555;
+  color: #ff5555;
 }
 
 button {
-  cursor:pointer;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .header-buttons button {
-  background:var(--red);
-  color:white;
-  border:0;
-  padding:9px 12px;
-  border-radius:7px;
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 7px;
 }
 
 .container {
-  max-width:950px;
-  margin:auto;
-  padding:15px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 15px;
 }
 
 .welcome {
-  text-align:center;
-  padding:20px 5px;
+  text-align: center;
+  padding: 20px 5px;
 }
 
 .welcome h1 {
-  font-size:27px;
-  margin-bottom:8px;
+  font-size: 28px;
+  margin-bottom: 8px;
 }
 
 .welcome p {
-  color:#c7d5ed;
-  font-size:14px;
+  color: var(--light);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .modes {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  justify-content:center;
-  margin:20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
 }
 
 .modes button {
-  padding:10px 15px;
-  background:#173968;
-  color:white;
-  border:1px solid #5474a5;
-  border-radius:20px;
+  padding: 10px 16px;
+  background: #173968;
+  color: white;
+  border: 1px solid #5474a5;
+  border-radius: 20px;
 }
 
 .modes button.active {
-  background:var(--red);
-  border-color:var(--red);
+  background: var(--red);
+  border-color: var(--red);
 }
 
 .chat-box {
-  background:#0d2853;
-  border:1px solid #294b7e;
-  border-radius:12px;
-  height:53vh;
-  min-height:350px;
-  overflow-y:auto;
-  padding:15px;
+  background: #0d2853;
+  border: 1px solid #294b7e;
+  border-radius: 12px;
+  height: 55vh;
+  min-height: 350px;
+  overflow-y: auto;
+  padding: 15px;
 }
 
 .message {
-  padding:12px 14px;
-  border-radius:12px;
-  margin:12px 0;
-  max-width:90%;
-  line-height:1.6;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin: 12px 0;
+  max-width: 90%;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
 }
 
 .user {
-  background:#244c83;
-  margin-left:auto;
+  background: #244c83;
+  margin-left: auto;
 }
 
 .ai {
-  background:#17345f;
-  border-left:3px solid var(--red);
-  margin-right:auto;
+  background: #17345f;
+  border-left: 3px solid var(--red);
+  margin-right: auto;
 }
 
 .message img {
-  max-width:100%;
-  border-radius:8px;
-  margin-top:8px;
+  display: block;
+  max-width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 12px;
 }
 
 .input-area {
-  margin-top:13px;
-  background:white;
-  border-radius:12px;
-  padding:10px;
-  display:flex;
-  gap:8px;
-  align-items:center;
+  margin-top: 13px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 textarea {
-  flex:1;
-  border:0;
-  outline:0;
-  resize:none;
-  min-height:45px;
-  max-height:120px;
-  font-size:15px;
-  font-family:Arial,sans-serif;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  resize: none;
+  min-height: 48px;
+  max-height: 130px;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 12px 5px;
+  color: #172033;
 }
 
 .icon-button {
-  background:#e7edf8;
-  color:#102c5c;
-  border:0;
-  border-radius:8px;
-  padding:12px;
-  font-size:17px;
+  background: #e7edf8;
+  color: #102c5c;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 19px;
+  min-width: 45px;
 }
 
 .send {
-  background:var(--red);
-  color:white;
+  background: var(--red);
+  color: white;
 }
 
 .tools {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:12px;
-  justify-content:center;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  justify-content: center;
 }
 
 .tools button {
-  padding:10px 13px;
-  border:1px solid #5876a3;
-  border-radius:8px;
-  background:#173968;
-  color:white;
+  padding: 11px 15px;
+  border: 1px solid #5876a3;
+  border-radius: 8px;
+  background: #173968;
+  color: white;
+  font-size: 14px;
+}
+
+.tools .generate {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.upload-section {
+  margin-top: 12px;
+  background: #102c5c;
+  border: 1px dashed #7794c0;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.upload-section p {
+  margin: 0 0 10px;
+  color: var(--light);
+  font-size: 13px;
+}
+
+.upload-section button {
+  background: #244c83;
+  color: white;
+  border: 1px solid #7794c0;
+  border-radius: 7px;
+  padding: 9px 14px;
 }
 
 #fileName {
-  text-align:center;
-  color:#c7d5ed;
-  font-size:12px;
-  margin-top:8px;
+  color: var(--light);
+  font-size: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+#previewContainer {
+  display: none;
+  margin-top: 12px;
+  text-align: center;
+}
+
+#imagePreview {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 9px;
+  border: 2px solid #7794c0;
+}
+
+#removeFile {
+  display: none;
+  margin: 8px auto 0;
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 12px;
 }
 
 .status {
-  text-align:center;
-  color:#c7d5ed;
-  font-size:12px;
-  margin:10px;
+  text-align: center;
+  color: var(--light);
+  font-size: 12px;
+  margin: 10px;
 }
 
 footer {
-  text-align:center;
-  padding:20px;
-  color:#aebfdb;
-  font-size:12px;
+  text-align: center;
+  padding: 20px;
+  color: #aebfdb;
+  font-size: 12px;
 }
 
 button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 @media(max-width:600px) {
   .welcome h1 {
-    font-size:23px;
+    font-size: 23px;
   }
 
   .chat-box {
-    height:55vh;
+    height: 55vh;
   }
 
   .message {
-    max-width:96%;
+    max-width: 96%;
+  }
+
+  .logo {
+    font-size: 16px;
   }
 }
 </style>
@@ -241,7 +307,7 @@ button:disabled {
 
   <section class="welcome">
     <h1>Welcome to LOVE M. JONES AI</h1>
-    <p>Your intelligent assistant. Your ideas, your learning, your possibilities.</p>
+    <p>Your intelligent AI assistant for conversations, learning, creativity, and problem-solving.</p>
   </section>
 
   <div class="modes">
@@ -255,18 +321,20 @@ button:disabled {
     <div class="message ai">
       Hello! Welcome to LOVE M. JONES AI.
 
-      I am ready to assist you. Ask me a question, upload a document, discuss an idea, or request an image.
+      I am ready to help you. You can ask questions, have a conversation, upload an image for analysis, share a document, or ask me to create an image.
     </div>
   </div>
 
-  <div class="status" id="status">Ready to assist you.</div>
+  <div class="status" id="status">
+    Ready to assist you.
+  </div>
 
   <div class="input-area">
 
     <button
       class="icon-button"
       onclick="document.getElementById('fileInput').click()"
-      title="Upload file">
+      title="Upload an image or document">
       📎
     </button>
 
@@ -285,18 +353,39 @@ button:disabled {
 
   </div>
 
-  <input
-    type="file"
-    id="fileInput"
-    hidden
-    accept="image/*,.pdf,.txt,.csv"
-    onchange="handleFile(this)">
+  <div class="upload-section">
+    <p>Upload an image or document for LOVE M. JONES AI to analyze.</p>
 
-  <div id="fileName"></div>
+    <button onclick="document.getElementById('fileInput').click()">
+      📷 Upload Image or Document
+    </button>
+
+    <input
+      type="file"
+      id="fileInput"
+      hidden
+      accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.txt,.csv"
+      onchange="handleFile(this)">
+
+    <div id="fileName"></div>
+
+    <div id="previewContainer">
+      <img id="imagePreview" alt="Selected image preview">
+    </div>
+
+    <button id="removeFile" onclick="removeSelectedFile()">
+      Remove Attachment
+    </button>
+  </div>
 
   <div class="tools">
-    <button onclick="generateImage()">🎨 Generate Image</button>
-    <button onclick="clearHistory()">🗑 Clear History</button>
+    <button class="generate" id="generateButton" onclick="generateImage()">
+      🎨 Generate Image
+    </button>
+
+    <button onclick="clearHistory()">
+      🗑 Clear History
+    </button>
   </div>
 
 </div>
@@ -318,7 +407,7 @@ const chatBox = document.getElementById("chatBox");
 const question = document.getElementById("question");
 const statusText = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
-
+const generateButton = document.getElementById("generateButton");
 
 // LOAD SAVED CHAT
 function loadHistory() {
@@ -331,15 +420,13 @@ function loadHistory() {
 
 loadHistory();
 
-
 // SAVE CHAT
 function saveHistory() {
   localStorage.setItem("loveJonesHistory", chatBox.innerHTML);
 }
 
-
 // CHANGE MODE
-function setMode(mode,button) {
+function setMode(mode, button) {
   currentMode = mode;
 
   document.querySelectorAll(".modes button").forEach(btn => {
@@ -351,21 +438,21 @@ function setMode(mode,button) {
   statusText.textContent = mode + " mode selected.";
 }
 
-
 // ADD MESSAGE TO CHAT
-function addMessage(text,type,imageData=null) {
+function addMessage(text, type, imageData = null) {
   const div = document.createElement("div");
   div.className = "message " + type;
 
   const content = document.createElement("div");
-  content.textContent = text;
+  content.textContent = text || "";
 
   div.appendChild(content);
 
   if (imageData) {
     const img = document.createElement("img");
     img.src = imageData;
-    img.alt = "AI generated image";
+    img.alt = "Image";
+    img.loading = "lazy";
     div.appendChild(img);
   }
 
@@ -377,15 +464,14 @@ function addMessage(text,type,imageData=null) {
   return div;
 }
 
-
-// UPLOAD FILE
+// HANDLE IMAGE AND DOCUMENT UPLOAD
 function handleFile(input) {
   const file = input.files[0];
 
   if (!file) return;
 
   if (file.size > 7 * 1024 * 1024) {
-    alert("Please upload a file smaller than 7MB.");
+    alert("Please select a file smaller than 7MB.");
     input.value = "";
     return;
   }
@@ -409,27 +495,63 @@ function handleFile(input) {
   selectedFile = file;
 
   document.getElementById("fileName").textContent =
-    "Attached: " + file.name;
+    "Selected: " + file.name;
+
+  const previewContainer =
+    document.getElementById("previewContainer");
+
+  const imagePreview =
+    document.getElementById("imagePreview");
+
+  const removeButton =
+    document.getElementById("removeFile");
+
+  if (file.type.startsWith("image/")) {
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      imagePreview.src = event.target.result;
+      previewContainer.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+  } else {
+    previewContainer.style.display = "none";
+    imagePreview.src = "";
+  }
+
+  removeButton.style.display = "block";
 }
 
+// REMOVE SELECTED FILE
+function removeSelectedFile() {
+  selectedFile = null;
+
+  document.getElementById("fileInput").value = "";
+  document.getElementById("fileName").textContent = "";
+  document.getElementById("previewContainer").style.display = "none";
+  document.getElementById("imagePreview").src = "";
+  document.getElementById("removeFile").style.display = "none";
+}
 
 // CONVERT FILE TO BASE64
 function fileToBase64(file) {
-  return new Promise((resolve,reject) => {
+  return new Promise((resolve, reject) => {
     const reader = new FileReader();
 
     reader.onload = () => {
       resolve(reader.result.split(",")[1]);
     };
 
-    reader.onerror = reject;
+    reader.onerror = () => {
+      reject(new Error("Unable to read the selected file."));
+    };
 
     reader.readAsDataURL(file);
   });
 }
 
-
-// SEND TEXT MESSAGE
+// SEND TEXT OR IMAGE MESSAGE
 async function sendMessage() {
   const message = question.value.trim();
 
@@ -438,69 +560,88 @@ async function sendMessage() {
     return;
   }
 
-  await communicate("chat",message);
+  await communicate("chat", message);
 }
-
 
 // GENERATE IMAGE
 async function generateImage() {
   const message = question.value.trim();
 
   if (!message) {
-    alert("Describe the image you want to create.");
+    alert("Please describe the image you want LOVE M. JONES AI to create.");
     question.focus();
     return;
   }
 
-  await communicate("generate_image",message);
+  await communicate("generate_image", message);
 }
 
-
 // COMMUNICATE WITH AI
-async function communicate(action,message) {
+async function communicate(action, message) {
+
   sendButton.disabled = true;
+  generateButton.disabled = true;
 
-  statusText.textContent = "LOVE M. JONES AI is thinking...";
+  statusText.textContent =
+    action === "generate_image"
+      ? "Creating your image. Please wait..."
+      : "LOVE M. JONES AI is thinking...";
 
-  addMessage(
-    message || "Please analyze my uploaded file.",
-    "user"
-  );
+  const displayedMessage =
+    message || "Please analyze the attached file.";
+
+  addMessage(displayedMessage, "user");
 
   question.value = "";
 
-  let fileData = null;
-
   try {
+
+    let fileData = null;
 
     if (selectedFile) {
       const base64 = await fileToBase64(selectedFile);
 
       fileData = {
-        mimeType:selectedFile.type,
-        data:base64
+        mimeType: selectedFile.type,
+        data: base64
       };
+
+      // Display uploaded image in the conversation.
+      if (selectedFile.type.startsWith("image/")) {
+        const previewUrl = URL.createObjectURL(selectedFile);
+
+        addMessage(
+          "Uploaded image: " + selectedFile.name,
+          "user",
+          previewUrl
+        );
+      } else {
+        addMessage(
+          "Uploaded document: " + selectedFile.name,
+          "user"
+        );
+      }
     }
 
     const payload = {
-      action:action,
-      message:message,
-      mode:currentMode,
-      file:fileData
+      action: action,
+      message: message,
+      mode: currentMode,
+      file: fileData
     };
 
     const response = await fetch(API_URL, {
-      method:"POST",
-
-      headers:{
-        "Content-Type":"text/plain;charset=utf-8"
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
       },
-
-      body:JSON.stringify(payload)
+      body: JSON.stringify(payload)
     });
 
     if (!response.ok) {
-      throw new Error("Server returned an error: " + response.status);
+      throw new Error(
+        "The server returned an error: " + response.status
+      );
     }
 
     const result = await response.json();
@@ -509,39 +650,45 @@ async function communicate(action,message) {
       throw new Error(result.error);
     }
 
-    // IMAGE RESPONSE
+    // IMAGE GENERATION RESPONSE
     if (action === "generate_image") {
 
       if (!result.image) {
-        throw new Error("The AI did not return an image.");
+        throw new Error(
+          "The image service did not return an image. Please try again."
+        );
       }
 
+      const mimeType = result.mimeType || "image/png";
+
       const imageUrl =
-        "data:" + result.mimeType + ";base64," + result.image;
+        "data:" + mimeType + ";base64," + result.image;
 
       addMessage(
-        result.reply || "Your image is ready!",
+        result.reply || "Your image has been created.",
         "ai",
         imageUrl
       );
 
     } else {
 
-      // STANDARD TEXT RESPONSE
+      // NORMAL TEXT CHAT RESPONSE
       if (!result.reply) {
-        throw new Error("The AI returned an empty response.");
+        throw new Error(
+          "The AI returned an empty response."
+        );
       }
 
-      addMessage(result.reply,"ai");
-
+      addMessage(result.reply, "ai");
     }
 
     statusText.textContent = "Ready to assist you.";
 
-  } catch(error) {
+  } catch (error) {
 
     addMessage(
-      "Sorry, something went wrong: " + error.message,
+      "I am sorry, but I could not complete your request. " +
+      error.message,
       "ai"
     );
 
@@ -549,17 +696,14 @@ async function communicate(action,message) {
 
   } finally {
 
-    selectedFile = null;
-
-    document.getElementById("fileInput").value = "";
-    document.getElementById("fileName").textContent = "";
+    removeSelectedFile();
 
     sendButton.disabled = false;
+    generateButton.disabled = false;
 
     question.focus();
   }
 }
-
 
 // ENTER TO SEND
 function handleEnter(event) {
@@ -569,38 +713,33 @@ function handleEnter(event) {
   }
 }
 
-
 // START NEW CHAT
 function newChat() {
   if (!confirm("Start a new conversation?")) return;
 
   chatBox.innerHTML = `
     <div class="message ai">
-      Hello again! How can LOVE M. JONES AI assist you?
+      Hello again! How can I help you today?
     </div>
   `;
 
   saveHistory();
 
   question.value = "";
-  selectedFile = null;
-
-  document.getElementById("fileName").textContent = "";
-  document.getElementById("fileInput").value = "";
+  removeSelectedFile();
 
   statusText.textContent = "Ready to assist you.";
 }
 
-
 // CLEAR SAVED CHAT
 function clearHistory() {
-  if (!confirm("Delete your saved chat history?")) return;
+  if (!confirm("Delete your saved conversation history?")) return;
 
   localStorage.removeItem("loveJonesHistory");
 
   chatBox.innerHTML = `
     <div class="message ai">
-      Your conversation history has been cleared.
+      Your conversation history has been cleared. How can I help you?
     </div>
   `;
 
