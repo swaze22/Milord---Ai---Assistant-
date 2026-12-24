@@ -264,9 +264,59 @@ header {
 
 <script>
 
+const API_URL = "YOUR_ACTUAL_WEB_APP_URL";
+
 let currentMode = "General";
 
+async function sendMessage() {
+
+    const input = document.getElementById("question");
+    const chat = document.getElementById("chat");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = text;
+    chat.appendChild(userMessage);
+
+    input.value = "";
+
+    const loading = document.createElement("div");
+    loading.className = "message bot";
+    loading.textContent = "Milord AI is thinking...";
+    chat.appendChild(loading);
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                message: text,
+                mode: currentMode
+            })
+        });
+
+        const result = await response.json();
+
+        loading.textContent = result.reply || result.error || "No response received.";
+
+    } catch (error) {
+
+        loading.textContent =
+        "Connection error. Please check your internet connection and backend deployment.";
+
+    }
+
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
 function setMode(button, mode) {
+
     currentMode = mode;
 
     document.querySelectorAll(".modes button")
@@ -278,35 +328,8 @@ function setMode(button, mode) {
     "Milord AI • " + mode + " Mode";
 }
 
-function sendMessage() {
-
-    const input = document.getElementById("question");
-    const chat = document.getElementById("chat");
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    const userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = text;
-
-    chat.appendChild(userMessage);
-
-    input.value = "";
-
-    const response = document.createElement("div");
-    response.className = "message bot";
-
-    response.innerHTML =
-    '<div class="sender">MILORD AI</div>' +
-    'The chat interface is working! My AI intelligence is the next component we will connect securely.';
-
-    chat.appendChild(response);
-
-    window.scrollTo(0, document.body.scrollHeight);
-}
-
 function handleKey(event) {
+
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
@@ -314,6 +337,7 @@ function handleKey(event) {
 }
 
 function newChat() {
+
     document.getElementById("chat").innerHTML =
     '<div class="message bot">' +
     '<div class="sender">MILORD AI</div>' +
@@ -356,6 +380,5 @@ document.getElementById("imageInput").onchange = function(event) {
 };
 
 </script>
-
 </body>
 </html>
