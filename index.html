@@ -274,7 +274,6 @@ button:disabled {
 
 <script>
 
-// YOUR GOOGLE APPS SCRIPT BACKEND
 const API_URL =
 "https://script.google.com/macros/s/AKfycbwoCCeMxsn9z19F9_7OhE_ua7ydMRfuhLsNreQy1BQ-1noVjD8eMWuRjOAt7JXoCvQ/exec";
 
@@ -282,14 +281,13 @@ let currentMode = "General";
 let selectedFile = null;
 let speechEnabled = true;
 let recognition = null;
+let selectedFemaleVoice = null;
 
 const chatBox = document.getElementById("chatBox");
 const question = document.getElementById("question");
 const statusText = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
 
-
-// LOAD SAVED CHAT DISPLAY
 function loadHistory() {
   const saved = localStorage.getItem("loveJonesHistory");
 
@@ -300,14 +298,10 @@ function loadHistory() {
 
 loadHistory();
 
-
-// SAVE CHAT DISPLAY
 function saveHistory() {
   localStorage.setItem("loveJonesHistory", chatBox.innerHTML);
 }
 
-
-// CHANGE MODE
 function setMode(mode,button) {
   currentMode = mode;
 
@@ -316,14 +310,10 @@ function setMode(mode,button) {
   });
 
   button.classList.add("active");
-
   statusText.textContent = mode + " mode selected.";
 }
 
-
-// ADD MESSAGE
 function addMessage(text,type,imageData=null) {
-
   const div = document.createElement("div");
   div.className = "message " + type;
 
@@ -341,14 +331,10 @@ function addMessage(text,type,imageData=null) {
   chatBox.scrollTop = chatBox.scrollHeight;
 
   saveHistory();
-
   return div;
 }
 
-
-// UPLOAD FILE
 function handleFile(input) {
-
   const file = input.files[0];
 
   if (!file) return;
@@ -376,33 +362,25 @@ function handleFile(input) {
   }
 
   selectedFile = file;
+
   document.getElementById("fileName").textContent =
     "Attached: " + file.name;
 }
 
-
-// CONVERT FILE TO BASE64
 function fileToBase64(file) {
-
   return new Promise((resolve,reject) => {
-
     const reader = new FileReader();
 
     reader.onload = () => {
-      const result = reader.result;
-      resolve(result.split(",")[1]);
+      resolve(reader.result.split(",")[1]);
     };
 
     reader.onerror = reject;
-
     reader.readAsDataURL(file);
   });
 }
 
-
-// SEND CHAT MESSAGE
 async function sendMessage() {
-
   const message = question.value.trim();
 
   if (!message && !selectedFile) {
@@ -413,10 +391,7 @@ async function sendMessage() {
   await communicate("chat",message);
 }
 
-
-// GENERATE IMAGE
 async function generateImage() {
-
   const message = question.value.trim();
 
   if (!message) {
@@ -428,30 +403,23 @@ async function generateImage() {
   await communicate("generate_image",message);
 }
 
-
-// COMMUNICATE WITH AI
 async function communicate(action,message) {
-
   sendButton.disabled = true;
   statusText.textContent = "LOVE M. JONES AI is thinking...";
 
   addMessage(message || "Please analyze my uploaded file.", "user");
-
   question.value = "";
 
   let fileData = null;
 
   try {
-
     if (selectedFile) {
-
       const base64 = await fileToBase64(selectedFile);
 
       fileData = {
         mimeType:selectedFile.type,
         data:base64
       };
-
     }
 
     const payload = {
@@ -476,7 +444,6 @@ async function communicate(action,message) {
     }
 
     if (action === "generate_image") {
-
       if (!result.image) {
         throw new Error("The AI did not return an image.");
       }
@@ -491,20 +458,17 @@ async function communicate(action,message) {
       );
 
     } else {
-
       if (!result.reply) {
         throw new Error("The AI returned an empty response.");
       }
 
       addMessage(result.reply,"ai");
-
       speak(result.reply);
     }
 
     statusText.textContent = "Ready to assist you.";
 
   } catch(error) {
-
     addMessage(
       "Sorry, something went wrong: " + error.message,
       "ai"
@@ -513,7 +477,6 @@ async function communicate(action,message) {
     statusText.textContent = "Connection or service error.";
 
   } finally {
-
     selectedFile = null;
 
     document.getElementById("fileInput").value = "";
@@ -523,20 +486,14 @@ async function communicate(action,message) {
   }
 }
 
-
-// ENTER TO SEND
 function handleEnter(event) {
-
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     sendMessage();
   }
 }
 
-
-// VOICE INPUT
 function startVoice() {
-
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
@@ -555,9 +512,7 @@ function startVoice() {
   statusText.textContent = "Listening...";
 
   recognition.onresult = function(event) {
-    question.value =
-      event.results[0][0].transcript;
-
+    question.value = event.results[0][0].transcript;
     statusText.textContent = "Voice captured. Press send.";
   };
 
@@ -574,46 +529,119 @@ function startVoice() {
   recognition.start();
 }
 
+// FEMALE-SOUNDING AMERICAN ENGLISH VOICE SELECTION
+function findFemaleAmericanVoice() {
+  const voices = window.speechSynthesis.getVoices();
 
-// SPOKEN AI RESPONSES
+  const preferredNames = [
+    "aria",
+    "jenny",
+    "michelle",
+    "ana",
+    "ava",
+    "samantha",
+    "zira",
+    "jessa",
+    "joanna",
+    "kendra",
+    "kimberly",
+    "salli",
+    "ivy",
+    "allison",
+    "susan",
+    "victoria",
+    "natasha",
+    "sara",
+    "tessa",
+    "moira",
+    "serena"
+  ];
+
+  const americanVoices = voices.filter(voice =>
+    /^en[-_]us\b/i.test(voice.lang)
+  );
+
+  for (const preferredName of preferredNames) {
+    const match = americanVoices.find(voice =>
+      voice.name.toLowerCase().includes(preferredName)
+    );
+
+    if (match) return match;
+  }
+
+  return null;
+}
+
+function loadFemaleAmericanVoice() {
+  if (!("speechSynthesis" in window)) return;
+
+  selectedFemaleVoice = findFemaleAmericanVoice();
+
+  if (!selectedFemaleVoice && speechEnabled) {
+    statusText.textContent =
+      "No recognized female US English voice is installed. Enable one in your device's voice settings.";
+  }
+}
+
+if ("speechSynthesis" in window) {
+  loadFemaleAmericanVoice();
+  window.speechSynthesis.onvoiceschanged = loadFemaleAmericanVoice;
+}
+
 function speak(text) {
-
   if (!speechEnabled || !("speechSynthesis" in window)) {
     return;
   }
 
-  speechSynthesis.cancel();
+  window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  function speakWithAvailableVoice() {
+    selectedFemaleVoice = findFemaleAmericanVoice();
 
-  utterance.lang = "en-US";
-  utterance.rate = 0.95;
-  utterance.pitch = 1.08;
+    if (!selectedFemaleVoice) {
+      statusText.textContent =
+        "Female American English voice unavailable. No male voice was selected.";
+      return;
+    }
 
-  const voices = speechSynthesis.getVoices();
+    const utterance = new SpeechSynthesisUtterance(text);
 
-  // Prefer available female-sounding American English voices.
-  const femaleAmericanVoice = voices.find(voice =>
-    voice.lang.toLowerCase() === "en-us" &&
-    /samantha|ava|jenny|aria|zira|female/i.test(voice.name)
-  );
+    utterance.voice = selectedFemaleVoice;
+    utterance.lang = "en-US";
+    utterance.rate = 0.95;
+    utterance.pitch = 1.08;
+    utterance.volume = 1;
 
-  const anyAmericanVoice = voices.find(voice =>
-    voice.lang.toLowerCase() === "en-us"
-  );
+    utterance.onstart = () => {
+      statusText.textContent =
+        "Speaking with " + selectedFemaleVoice.name;
+    };
 
-  if (femaleAmericanVoice) {
-    utterance.voice = femaleAmericanVoice;
-  } else if (anyAmericanVoice) {
-    utterance.voice = anyAmericanVoice;
+    utterance.onend = () => {
+      statusText.textContent = "Ready to assist you.";
+    };
+
+    utterance.onerror = () => {
+      statusText.textContent =
+        "The selected voice could not speak this response.";
+    };
+
+    window.speechSynthesis.speak(utterance);
   }
 
-  speechSynthesis.speak(utterance);
+  if (window.speechSynthesis.getVoices().length > 0) {
+    speakWithAvailableVoice();
+  } else {
+    window.speechSynthesis.onvoiceschanged = () => {
+      loadFemaleAmericanVoice();
+      speakWithAvailableVoice();
+    };
+
+    window.speechSynthesis.getVoices();
+  }
 }
 
-
 function toggleSpeech() {
-
   speechEnabled = !speechEnabled;
 
   document.getElementById("speechButton").textContent =
@@ -624,15 +652,13 @@ function toggleSpeech() {
   }
 }
 
-
 function stopSpeech() {
-  speechSynthesis.cancel();
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 }
 
-
-// NEW CHAT
 function newChat() {
-
   if (!confirm("Start a new conversation?")) return;
 
   chatBox.innerHTML = `
@@ -648,13 +674,9 @@ function newChat() {
 
   document.getElementById("fileName").textContent = "";
   document.getElementById("fileInput").value = "";
-
 }
 
-
-// CLEAR SAVED CHAT
 function clearHistory() {
-
   if (!confirm("Delete your saved chat history?")) return;
 
   localStorage.removeItem("loveJonesHistory");
@@ -664,7 +686,6 @@ function clearHistory() {
       Your conversation history has been cleared.
     </div>
   `;
-
 }
 
 </script>
