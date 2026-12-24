@@ -11,10 +11,11 @@
   --blue2:#102c5c;
   --red:#d62828;
   --white:#ffffff;
-  --light:#eaf0fa;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -38,7 +39,13 @@ header {
   letter-spacing:1px;
 }
 
-.logo span { color:#ff5555; }
+.logo span {
+  color:#ff5555;
+}
+
+button {
+  cursor:pointer;
+}
 
 .header-buttons button {
   background:var(--red);
@@ -46,7 +53,6 @@ header {
   border:0;
   padding:9px 12px;
   border-radius:7px;
-  cursor:pointer;
 }
 
 .container {
@@ -84,7 +90,6 @@ header {
   color:white;
   border:1px solid #5474a5;
   border-radius:20px;
-  cursor:pointer;
 }
 
 .modes button.active {
@@ -107,7 +112,7 @@ header {
   border-radius:12px;
   margin:12px 0;
   max-width:90%;
-  line-height:1.5;
+  line-height:1.6;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -147,7 +152,7 @@ textarea {
   min-height:45px;
   max-height:120px;
   font-size:15px;
-  font-family:Arial;
+  font-family:Arial,sans-serif;
 }
 
 .icon-button {
@@ -156,7 +161,6 @@ textarea {
   border:0;
   border-radius:8px;
   padding:12px;
-  cursor:pointer;
   font-size:17px;
 }
 
@@ -179,7 +183,6 @@ textarea {
   border-radius:8px;
   background:#173968;
   color:white;
-  cursor:pointer;
 }
 
 #fileName {
@@ -207,6 +210,20 @@ button:disabled {
   opacity:.5;
   cursor:not-allowed;
 }
+
+@media(max-width:600px) {
+  .welcome h1 {
+    font-size:23px;
+  }
+
+  .chat-box {
+    height:55vh;
+  }
+
+  .message {
+    max-width:96%;
+  }
+}
 </style>
 </head>
 
@@ -214,6 +231,7 @@ button:disabled {
 
 <header>
   <div class="logo">LOVE <span>M. JONES</span> AI</div>
+
   <div class="header-buttons">
     <button onclick="newChat()">New Chat</button>
   </div>
@@ -244,16 +262,33 @@ button:disabled {
   <div class="status" id="status">Ready to assist you.</div>
 
   <div class="input-area">
-    <button class="icon-button" onclick="document.getElementById('fileInput').click()" title="Upload file">📎</button>
 
-    <textarea id="question" placeholder="Message LOVE M. JONES AI..." onkeydown="handleEnter(event)"></textarea>
+    <button
+      class="icon-button"
+      onclick="document.getElementById('fileInput').click()"
+      title="Upload file">
+      📎
+    </button>
 
-    <button class="icon-button" onclick="startVoice()" title="Speak">🎤</button>
+    <textarea
+      id="question"
+      placeholder="Message LOVE M. JONES AI..."
+      onkeydown="handleEnter(event)">
+    </textarea>
 
-    <button class="icon-button send" id="sendButton" onclick="sendMessage()">➤</button>
+    <button
+      class="icon-button send"
+      id="sendButton"
+      onclick="sendMessage()">
+      ➤
+    </button>
+
   </div>
 
-  <input type="file" id="fileInput" hidden
+  <input
+    type="file"
+    id="fileInput"
+    hidden
     accept="image/*,.pdf,.txt,.csv"
     onchange="handleFile(this)">
 
@@ -261,8 +296,6 @@ button:disabled {
 
   <div class="tools">
     <button onclick="generateImage()">🎨 Generate Image</button>
-    <button onclick="toggleSpeech()" id="speechButton">🔊 Voice: ON</button>
-    <button onclick="stopSpeech()">⏹ Stop Voice</button>
     <button onclick="clearHistory()">🗑 Clear History</button>
   </div>
 
@@ -274,20 +307,20 @@ button:disabled {
 
 <script>
 
+// GOOGLE APPS SCRIPT BACKEND
 const API_URL =
 "https://script.google.com/macros/s/AKfycbwoCCeMxsn9z19F9_7OhE_ua7ydMRfuhLsNreQy1BQ-1noVjD8eMWuRjOAt7JXoCvQ/exec";
 
 let currentMode = "General";
 let selectedFile = null;
-let speechEnabled = true;
-let recognition = null;
-let selectedFemaleVoice = null;
 
 const chatBox = document.getElementById("chatBox");
 const question = document.getElementById("question");
 const statusText = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
 
+
+// LOAD SAVED CHAT
 function loadHistory() {
   const saved = localStorage.getItem("loveJonesHistory");
 
@@ -298,10 +331,14 @@ function loadHistory() {
 
 loadHistory();
 
+
+// SAVE CHAT
 function saveHistory() {
   localStorage.setItem("loveJonesHistory", chatBox.innerHTML);
 }
 
+
+// CHANGE MODE
 function setMode(mode,button) {
   currentMode = mode;
 
@@ -310,20 +347,25 @@ function setMode(mode,button) {
   });
 
   button.classList.add("active");
+
   statusText.textContent = mode + " mode selected.";
 }
 
+
+// ADD MESSAGE TO CHAT
 function addMessage(text,type,imageData=null) {
   const div = document.createElement("div");
   div.className = "message " + type;
 
   const content = document.createElement("div");
   content.textContent = text;
+
   div.appendChild(content);
 
   if (imageData) {
     const img = document.createElement("img");
     img.src = imageData;
+    img.alt = "AI generated image";
     div.appendChild(img);
   }
 
@@ -331,9 +373,12 @@ function addMessage(text,type,imageData=null) {
   chatBox.scrollTop = chatBox.scrollHeight;
 
   saveHistory();
+
   return div;
 }
 
+
+// UPLOAD FILE
 function handleFile(input) {
   const file = input.files[0];
 
@@ -367,6 +412,8 @@ function handleFile(input) {
     "Attached: " + file.name;
 }
 
+
+// CONVERT FILE TO BASE64
 function fileToBase64(file) {
   return new Promise((resolve,reject) => {
     const reader = new FileReader();
@@ -376,10 +423,13 @@ function fileToBase64(file) {
     };
 
     reader.onerror = reject;
+
     reader.readAsDataURL(file);
   });
 }
 
+
+// SEND TEXT MESSAGE
 async function sendMessage() {
   const message = question.value.trim();
 
@@ -391,6 +441,8 @@ async function sendMessage() {
   await communicate("chat",message);
 }
 
+
+// GENERATE IMAGE
 async function generateImage() {
   const message = question.value.trim();
 
@@ -403,16 +455,24 @@ async function generateImage() {
   await communicate("generate_image",message);
 }
 
+
+// COMMUNICATE WITH AI
 async function communicate(action,message) {
   sendButton.disabled = true;
+
   statusText.textContent = "LOVE M. JONES AI is thinking...";
 
-  addMessage(message || "Please analyze my uploaded file.", "user");
+  addMessage(
+    message || "Please analyze my uploaded file.",
+    "user"
+  );
+
   question.value = "";
 
   let fileData = null;
 
   try {
+
     if (selectedFile) {
       const base64 = await fileToBase64(selectedFile);
 
@@ -431,11 +491,17 @@ async function communicate(action,message) {
 
     const response = await fetch(API_URL, {
       method:"POST",
+
       headers:{
         "Content-Type":"text/plain;charset=utf-8"
       },
+
       body:JSON.stringify(payload)
     });
+
+    if (!response.ok) {
+      throw new Error("Server returned an error: " + response.status);
+    }
 
     const result = await response.json();
 
@@ -443,7 +509,9 @@ async function communicate(action,message) {
       throw new Error(result.error);
     }
 
+    // IMAGE RESPONSE
     if (action === "generate_image") {
+
       if (!result.image) {
         throw new Error("The AI did not return an image.");
       }
@@ -458,17 +526,20 @@ async function communicate(action,message) {
       );
 
     } else {
+
+      // STANDARD TEXT RESPONSE
       if (!result.reply) {
         throw new Error("The AI returned an empty response.");
       }
 
       addMessage(result.reply,"ai");
-      speak(result.reply);
+
     }
 
     statusText.textContent = "Ready to assist you.";
 
   } catch(error) {
+
     addMessage(
       "Sorry, something went wrong: " + error.message,
       "ai"
@@ -477,15 +548,20 @@ async function communicate(action,message) {
     statusText.textContent = "Connection or service error.";
 
   } finally {
+
     selectedFile = null;
 
     document.getElementById("fileInput").value = "";
     document.getElementById("fileName").textContent = "";
 
     sendButton.disabled = false;
+
+    question.focus();
   }
 }
 
+
+// ENTER TO SEND
 function handleEnter(event) {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
@@ -493,171 +569,8 @@ function handleEnter(event) {
   }
 }
 
-function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
-    alert("Voice recognition is not supported by this browser. Try Chrome.");
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-
-  recognition.lang = "en-US";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  statusText.textContent = "Listening...";
-
-  recognition.onresult = function(event) {
-    question.value = event.results[0][0].transcript;
-    statusText.textContent = "Voice captured. Press send.";
-  };
-
-  recognition.onerror = function() {
-    statusText.textContent = "Voice recognition error.";
-  };
-
-  recognition.onend = function() {
-    if (statusText.textContent === "Listening...") {
-      statusText.textContent = "Ready.";
-    }
-  };
-
-  recognition.start();
-}
-
-// FEMALE-SOUNDING AMERICAN ENGLISH VOICE SELECTION
-function findFemaleAmericanVoice() {
-  const voices = window.speechSynthesis.getVoices();
-
-  const preferredNames = [
-    "aria",
-    "jenny",
-    "michelle",
-    "ana",
-    "ava",
-    "samantha",
-    "zira",
-    "jessa",
-    "joanna",
-    "kendra",
-    "kimberly",
-    "salli",
-    "ivy",
-    "allison",
-    "susan",
-    "victoria",
-    "natasha",
-    "sara",
-    "tessa",
-    "moira",
-    "serena"
-  ];
-
-  const americanVoices = voices.filter(voice =>
-    /^en[-_]us\b/i.test(voice.lang)
-  );
-
-  for (const preferredName of preferredNames) {
-    const match = americanVoices.find(voice =>
-      voice.name.toLowerCase().includes(preferredName)
-    );
-
-    if (match) return match;
-  }
-
-  return null;
-}
-
-function loadFemaleAmericanVoice() {
-  if (!("speechSynthesis" in window)) return;
-
-  selectedFemaleVoice = findFemaleAmericanVoice();
-
-  if (!selectedFemaleVoice && speechEnabled) {
-    statusText.textContent =
-      "No recognized female US English voice is installed. Enable one in your device's voice settings.";
-  }
-}
-
-if ("speechSynthesis" in window) {
-  loadFemaleAmericanVoice();
-  window.speechSynthesis.onvoiceschanged = loadFemaleAmericanVoice;
-}
-
-function speak(text) {
-  if (!speechEnabled || !("speechSynthesis" in window)) {
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  function speakWithAvailableVoice() {
-    selectedFemaleVoice = findFemaleAmericanVoice();
-
-    if (!selectedFemaleVoice) {
-      statusText.textContent =
-        "Female American English voice unavailable. No male voice was selected.";
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.voice = selectedFemaleVoice;
-    utterance.lang = "en-US";
-    utterance.rate = 0.95;
-    utterance.pitch = 1.08;
-    utterance.volume = 1;
-
-    utterance.onstart = () => {
-      statusText.textContent =
-        "Speaking with " + selectedFemaleVoice.name;
-    };
-
-    utterance.onend = () => {
-      statusText.textContent = "Ready to assist you.";
-    };
-
-    utterance.onerror = () => {
-      statusText.textContent =
-        "The selected voice could not speak this response.";
-    };
-
-    window.speechSynthesis.speak(utterance);
-  }
-
-  if (window.speechSynthesis.getVoices().length > 0) {
-    speakWithAvailableVoice();
-  } else {
-    window.speechSynthesis.onvoiceschanged = () => {
-      loadFemaleAmericanVoice();
-      speakWithAvailableVoice();
-    };
-
-    window.speechSynthesis.getVoices();
-  }
-}
-
-function toggleSpeech() {
-  speechEnabled = !speechEnabled;
-
-  document.getElementById("speechButton").textContent =
-    speechEnabled ? "🔊 Voice: ON" : "🔇 Voice: OFF";
-
-  if (!speechEnabled) {
-    speechSynthesis.cancel();
-  }
-}
-
-function stopSpeech() {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-}
-
+// START NEW CHAT
 function newChat() {
   if (!confirm("Start a new conversation?")) return;
 
@@ -674,8 +587,12 @@ function newChat() {
 
   document.getElementById("fileName").textContent = "";
   document.getElementById("fileInput").value = "";
+
+  statusText.textContent = "Ready to assist you.";
 }
 
+
+// CLEAR SAVED CHAT
 function clearHistory() {
   if (!confirm("Delete your saved chat history?")) return;
 
@@ -686,6 +603,8 @@ function clearHistory() {
       Your conversation history has been cleared.
     </div>
   `;
+
+  statusText.textContent = "Chat history cleared.";
 }
 
 </script>
